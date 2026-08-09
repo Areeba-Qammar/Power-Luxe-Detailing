@@ -1,41 +1,48 @@
-# PowerLuxe Detailing, demo marketing site
+# PowerLuxe Detailing - Demo Marketing Site
 
-Mobile-first marketing website for PowerLuxe Detailing (Phoenix and Glendale, AZ).
-Next.js 14 App Router, React 18, JavaScript, Tailwind CSS, Framer Motion, self-hosted fonts (Sora + Inter via @fontsource). Demo build, no backend: the booking form opens a prefilled text or email, nothing is stored.
+Mobile-first marketing website for PowerLuxe Detailing serving Phoenix and Glendale, AZ. 
 
-## Edit everything in one file
+Built with Next.js 14 (App Router), React 18, JavaScript, Tailwind CSS, Framer Motion, and self-hosted fonts (Sora and Inter via `@fontsource`). This is a frontend-only demo build with no backend. The booking form triggers prefilled text messages or emails directly, so no data is stored.
 
-All business content lives in `config/site.js`:
+## Configuration & Content
 
-- name, phone, email (email is currently a placeholder, swap it on one line)
-- prices, packages, add-ons
-- service areas, hours, reviews, social links
-- every photo used on the page, including the before/after and rub-to-clean pairs
-- `SITE_URL`, which drives metadata, canonical, OpenGraph, sitemap, and robots
+All business content is managed from `config/site.js`:
 
-Brand colors live in `tailwind.config.js` (ink, surface, accent, cream, muted).
+* Business details: name, phone, email
+* Pricing, packages, and add-ons
+* Service areas, operating hours, reviews, and social links
+* Image paths for gallery items, before/after pairs, and rub-to-clean components
+* `SITE_URL` for SEO metadata, canonical links, OpenGraph, sitemap, and robots configuration
+
+Brand color tokens (ink, surface, accent, cream, muted) are defined in `tailwind.config.js`.
 
 ## Deploy
 
-1. Double-click `DEPLOY.bat` (Vercel CLI must be logged in, which it is on this PC).
-2. It clears any stale `node_modules` and `.next`, then runs `npx vercel --prod --yes`.
-3. Copy the production URL it prints into `SITE_URL` in `config/site.js` and run `DEPLOY.bat` again so all SEO tags point at the live domain.
+1. Run `DEPLOY.bat` (requires active Vercel CLI login).
+   * Clears stale `node_modules` and `.next` directories.
+   * Runs `npx vercel --prod --yes`.
+2. Copy the production URL output and update `SITE_URL` in `config/site.js`.
+3. Run `DEPLOY.bat` once more so all generated SEO tags point to the live domain.
 
-Note: this folder should live on a plain local path. If you move it into OneDrive, Dropbox, or iCloud, their sync can truncate files mid-write and break builds.
+*Note: Keep this project on a local file path. Cloud storage sync (OneDrive, Dropbox, iCloud) can interrupt file writes and corrupt builds.*
 
-## Run locally (optional)
+## Local Development
 
-```
+```bash
 npm install
 npm run dev
 ```
+## Media & Assets
+The current "before" images (public/images/*-before.webp) are placeholders generated for demo purposes.
 
-## Swapping in real before/after photos
+## To update images:
 
-The "before" images (`public/images/*-before.webp`) are simulated from your real photos for the demo. When you shoot real befores, export them as WebP with the same filenames, or add new files and update the paths in `config/site.js` under `beforeAfter` and `rubToClean`.
+Export original photos in WebP format using the existing filenames.
+Or add new files and update the corresponding array paths in config/site.js under beforeAfter and rubToClean.
 
-## Content notes
+## Project Notes
+Reviews are realistic placeholders marked as demo content on page, linking out to the real Google listing.
 
-- Reviews are realistic placeholders and are labeled as demo reviews on the page, with a link to the real Google listing.
-- Instagram and Facebook links are placeholders, the Google Maps link is real.
-- The rub-to-clean canvas caps devicePixelRatio at 2, skips sparkles under reduced motion, and never re-renders React per frame.
+Instagram and Facebook links are placeholders; the Google Maps link points to a live location.
+
+The rub-to-clean canvas optimizes performance by capping devicePixelRatio at 2, disabling sparkles when reduced motion is detected, and avoiding unnecessary React re-renders per frame.
