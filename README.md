@@ -41,8 +41,6 @@ Export original photos in WebP format using the existing filenames.
 Or add new files and update the corresponding array paths in config/site.js under beforeAfter and rubToClean.
 
 ## Project Notes
-Reviews are realistic placeholders marked as demo content on page, linking out to the real Google listing.
-
-Instagram and Facebook links are placeholders; the Google Maps link points to a live location.
-
-The rub-to-clean canvas optimizes performance by capping devicePixelRatio at 2, disabling sparkles when reduced motion is detected, and avoiding unnecessary React re-renders per frame.
+* Reviews are realistic placeholders marked as demo content on page, linking out to the real Google listing.
+* Instagram and Facebook links are placeholders; the Google Maps link points to a live location.
+* The rub-to-clean canvas optimizes performance by capping devicePixelRatio at 2, disabling sparkles when reduced motion is detected, and avoiding unnecessary React re-renders per frame.
